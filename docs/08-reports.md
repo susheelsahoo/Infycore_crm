@@ -12,6 +12,10 @@ Admin sees all records. Managers see authorized team records. Executives see the
 - Executive performance and earned, paid and outstanding commissions.
 - Current period compared with the previous equivalent period.
 
+## Dashboard implementation status
+
+The current dashboard shows role-scoped customer totals, active customers, unassigned customers, recent customer updates, six-month customer creation activity and team counts. Sales, payment-request and commission metrics should be added with their corresponding payment and commission workflows so values come from recorded transactions and earnings.
+
 ## Definitions
 
 Count each completed transaction once. Use the agreed reporting date for sales, proposed as payment completion time. Use business time zone boundaries for days and weeks. Confirm week start and comparison behavior for incomplete periods.

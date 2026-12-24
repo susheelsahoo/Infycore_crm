@@ -25,11 +25,9 @@ Payment processing happens outside the CRM. No gateway charging, card vault, aut
 
 ## Decisions to confirm
 
-- Define team membership and whether a customer can have more than one active executive.
 - Confirm whether fixed commission applies per payment or per customer engagement. The proposed default is per completed payment.
 - Confirm manager authority for commission settings and payouts.
 - Confirm reporting time zone, supported currencies and any consolidated exchange-rate policy.
-- Confirm group chat membership, retention and hosting capacity for WebSockets.
 - Agree project price, milestones, support period and acceptance window.
 
 ## Acceptance

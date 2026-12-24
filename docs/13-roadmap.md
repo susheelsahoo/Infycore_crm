@@ -28,7 +28,7 @@ The initial estimate is 30–40 working days for one experienced Laravel develop
 
 ## Client inputs
 
-Confirm currency and time-zone rules, commission policy, manager payout authority, chat access and retention. Supply branding, hosting access and representative test data. Agree price, payment milestones, review window and post-launch support separately.
+Confirm currency and time-zone rules, commission policy and manager payout authority. Supply branding, hosting access and representative test data. Agree price, payment milestones, review window and post-launch support separately.
 
 ## Change control
 

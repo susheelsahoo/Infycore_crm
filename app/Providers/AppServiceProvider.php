@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Services\ChatMessagingService;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('layouts.partials.sidebar', function ($view): void {
+            $user = Auth::user();
+            $view->with('unreadChatCount', $user ? app(ChatMessagingService::class)->unreadCountFor($user) : 0);
+        });
     }
 }

@@ -24,11 +24,11 @@ Use Laravel policies and query scopes. Check permissions on every route, includi
 
 ## Assignment
 
-Proposed default assigns a customer created by an executive to that executive. Managers may assign customers to members of their own team. Record assignment history and preserve historical earnings when a customer moves.
+Each user has at most one direct manager. Managers can access customers assigned to executives who report to them and unassigned customers created by those executives; admins have application-wide access. A customer may have multiple active executive assignments. An executive-created customer is automatically assigned to its creator. Managers may assign only their direct reports; admins may assign any executive. Record assignment history and preserve historical earnings when assignments change.
 
 ## Data minimization
 
-Executives receive only approved basic customer fields and their own payment and earning information. Do not include masked payment references or commission configuration in executive customer responses unless explicitly approved.
+Executives receive only approved basic customer fields and their own payment and earning information. Do not include addresses, masked payment references or commission configuration in executive customer responses unless explicitly approved.
 
 ## Tests
 
