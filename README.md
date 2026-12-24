@@ -34,7 +34,7 @@ Laravel 13 application scaffold is installed. CRM features are not implemented y
 
 ### Development users
 
-Set a private `SEED_USERS_PASSWORD` in `.env` (at least 12 characters with uppercase, lowercase and a number), then run `php artisan db:seed`. This creates admin, manager and executive accounts at `admin@example.test`, `manager@example.test` and `executive@example.test`. The seeder is blocked in production and resets these accounts to the shared password each time it runs.
+Run `php artisan db:seed` to create admin, manager and executive accounts at `admin@example.test`, `manager@example.test` and `executive@example.test`. For local development, each account's password is the same as its email address. The seeder is blocked in production and resets these accounts to those credentials each time it runs. Do not use these demo credentials in a deployed environment.
 
 ## Conventions
 

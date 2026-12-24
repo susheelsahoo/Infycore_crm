@@ -15,8 +15,6 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
-    'seed_users_password' => env('SEED_USERS_PASSWORD'),
-
     /*
     |--------------------------------------------------------------------------
     | Application Environment

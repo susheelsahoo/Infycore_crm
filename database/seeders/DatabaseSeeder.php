@@ -6,8 +6,6 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rules\Password;
 use RuntimeException;
 
 class DatabaseSeeder extends Seeder
@@ -23,21 +21,6 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Demo users can only be seeded outside production.');
         }
 
-        $password = config('app.seed_users_password');
-
-        if (! is_string($password) || $password === '') {
-            throw new RuntimeException('Set SEED_USERS_PASSWORD before running the user seeder.');
-        }
-
-        $passwordIsValid = Validator::make(
-            ['password' => $password],
-            ['password' => ['required', Password::min(12)->letters()->mixedCase()->numbers()]],
-        )->passes();
-
-        if (! $passwordIsValid) {
-            throw new RuntimeException('SEED_USERS_PASSWORD must be at least 12 characters and contain uppercase, lowercase and a number.');
-        }
-
         foreach ([
             ['name' => 'CRM Admin', 'email' => 'admin@example.test', 'role' => 'admin'],
             ['name' => 'CRM Manager', 'email' => 'manager@example.test', 'role' => 'manager'],
@@ -49,7 +32,7 @@ class DatabaseSeeder extends Seeder
                     'name' => $userData['name'],
                     'role' => $userData['role'],
                     'is_active' => true,
-                    'password' => Hash::make($password),
+                    'password' => Hash::make($userData['email']),
                 ],
             );
         }
