@@ -23,3 +23,44 @@
 @media (max-width: 1050px) { .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }.dashboard-lower-grid { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); } }
 @media (max-width: 767px) { .dashboard-heading { align-items: flex-start; flex-direction: column; gap: 11px; }.dashboard-hero { min-height: 235px; }.dashboard-hero-copy { width: 68%; }.dashboard-hero-art { right: -7%; width: 45%; min-width: 210px; opacity: .85; }.dashboard-lower-grid { grid-template-columns: 1fr; }.dashboard-recent-panel { grid-column: auto; } }
 @media (max-width: 480px) { .dashboard-hero { min-height: 222px; padding: 20px; }.dashboard-hero-copy { width: 78%; }.dashboard-hero h2 { font-size: 29px; }.dashboard-hero-copy > p { max-width: 230px; font-size: 9px; }.dashboard-hero-art { right: -24%; min-width: 180px; opacity: .45; }.dashboard-hero-corner { right: 11px; bottom: 10px; }.dashboard-metrics { gap: 8px; }.dashboard-metric-card { min-height: 91px; gap: 8px; padding: 11px 9px; }.dashboard-metric-icon { width: 29px; height: 29px; flex-basis: 29px; }.dashboard-metric-icon svg { width: 16px; height: 16px; }.dashboard-metric-copy > span { font-size: 8px; }.dashboard-metric-copy strong { font-size: 18px; }.dashboard-metric-copy small { font-size: 7px; }.dashboard-panel { padding: 14px; }.dashboard-panel-heading { gap: 6px; }.dashboard-panel-link { font-size: 8px; }.dashboard-chart { gap: 5px; }.dashboard-recent-meta { min-width: 75px; }.dashboard-recent-chevron { display: none; } }
+
+/* Keep dashboard labels and supporting copy readable across screen sizes. */
+.dashboard-role-chip { font-size: 12px; }
+.dashboard-hero-copy > p { font-size: 14px; }
+.dashboard-primary-action { min-height: 44px; font-size: 14px; }
+.dashboard-art-card-front strong { font-size: 12px; }
+.dashboard-art-card-front small { font-size: 11px; }
+.dashboard-hero-corner { font-size: 11px; }
+.dashboard-hero-corner span { font-size: 10px; }
+.dashboard-metric-copy > span { font-size: 14px; }
+.dashboard-metric-copy small { font-size: 12px; }
+.dashboard-panel-eyebrow { font-size: 12px; }
+.dashboard-panel-heading h2 { font-size: 20px; }
+.dashboard-panel-heading p { font-size: 14px; }
+.dashboard-panel-link { font-size: 14px; }
+.dashboard-chart-value,
+.dashboard-chart-label { font-size: 12px; }
+.dashboard-focus-item strong { font-size: 14px; }
+.dashboard-focus-item small { font-size: 13px; }
+.team-summary-icon { font-size: 13px; }
+.dashboard-team-summary strong { font-size: 14px; }
+.dashboard-team-summary small { font-size: 13px; }
+.team-summary-label { font-size: 10px; }
+.dashboard-recent-avatar { font-size: 13px; }
+.dashboard-recent-info strong { font-size: 14px; }
+.dashboard-recent-info small,
+.dashboard-recent-meta small { font-size: 12px; }
+.dashboard-recent-meta span { font-size: 11px; }
+.dashboard-empty-state strong,
+.dashboard-empty-state a { font-size: 14px; }
+.dashboard-empty-state p { font-size: 13px; }
+
+@media (max-width: 480px) {
+    .dashboard-hero-copy > p { font-size: 13px; }
+    .dashboard-metric-card { min-height: 103px; }
+    .dashboard-metric-copy > span { overflow: visible; white-space: normal; font-size: 12px; }
+    .dashboard-metric-copy small { overflow: visible; white-space: normal; font-size: 11px; }
+    .dashboard-panel-heading h2 { font-size: 18px; }
+    .dashboard-panel-heading p { font-size: 13px; }
+    .dashboard-panel-link { font-size: 12px; }
+}

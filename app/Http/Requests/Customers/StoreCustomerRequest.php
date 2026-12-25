@@ -21,7 +21,7 @@ class StoreCustomerRequest extends CustomerFormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
-            'country' => ['nullable', 'string', 'max:100'],
+            'country' => $this->countryRules(),
             'reason' => ['required', 'string', 'max:1000'],
         ], $this->addressRules(), $this->paymentMethodRules(), $this->assignmentRules($this->user()->role === 'manager'));
     }

@@ -41,6 +41,16 @@ class ChatMessageSent implements ShouldBroadcastNow
             'sender_name' => $this->message->sender?->name,
             'body' => $this->message->body,
             'created_at' => $this->message->created_at?->toIso8601String(),
+            'attachments' => $this->message->attachments->map(fn ($attachment): array => [
+                'id' => $attachment->id,
+                'name' => $attachment->original_name,
+                'size' => $attachment->size,
+                'download_url' => route('chat.attachments.download', [
+                    $this->message->conversation_id,
+                    $this->message->id,
+                    $attachment->id,
+                ]),
+            ])->values()->all(),
         ];
     }
 }

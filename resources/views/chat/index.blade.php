@@ -48,11 +48,31 @@
                             $itemTitle = $item->type === 'group' ? $item->title : ($otherMembers->first()?->name ?? 'Former teammate');
                             $itemInitial = strtoupper(substr($itemTitle ?: 'C', 0, 1));
                         @endphp
-                        <a class="chat-conversation-link {{ $selected?->id === $item->id ? 'is-selected' : '' }}" href="{{ route('chat.show', $item) }}" data-conversation-id="{{ $item->id }}">
-                            <span class="chat-conversation-avatar {{ $item->type === 'group' ? 'chat-avatar-group' : '' }}">{{ $itemInitial }}</span>
-                            <span class="chat-conversation-copy"><strong>{{ $itemTitle }}</strong><small>{{ $item->latestMessage?->sender?->name ? $item->latestMessage->sender->name.': ' : '' }}{{ $item->latestMessage?->body ?? ($item->type === 'group' ? $item->members->count().' members' : 'Start a conversation') }}</small></span>
-                            <span class="chat-conversation-meta"><small>{{ $item->latestMessage?->created_at?->diffForHumans() }}</small>@if ($item->unread_count > 0)<span class="chat-unread-badge" data-unread-badge>{{ $item->unread_count > 99 ? '99+' : $item->unread_count }}</span>@endif</span>
-                        </a>
+                        <div class="chat-conversation-row {{ $selected?->id === $item->id ? 'is-selected' : '' }}">
+                            <a class="chat-conversation-link {{ $selected?->id === $item->id ? 'is-selected' : '' }}" href="{{ route('chat.show', $item) }}" data-conversation-id="{{ $item->id }}">
+                                <span class="chat-conversation-avatar {{ $item->type === 'group' ? 'chat-avatar-group' : '' }}">{{ $itemInitial }}</span>
+                                <span class="chat-conversation-copy"><strong>{{ $itemTitle }}</strong><small>{{ $item->latestMessage?->sender?->name ? $item->latestMessage->sender->name.': ' : '' }}{{ $item->latestMessage?->body ?? ($item->type === 'group' ? $item->members->count().' members' : 'Start a conversation') }}</small></span>
+                                <span class="chat-conversation-meta"><small>{{ $item->latestMessage?->created_at?->diffForHumans() }}</small>@if ($item->unread_count > 0)<span class="chat-unread-badge" data-unread-badge>{{ $item->unread_count > 99 ? '99+' : $item->unread_count }}</span>@endif</span>
+                            </a>
+                            <details class="chat-conversation-menu">
+                                <summary aria-label="Options for {{ $itemTitle }}" title="Conversation options">•••</summary>
+                                <div class="chat-conversation-menu-panel">
+                                    @if ($item->type === 'direct')
+                                        <form method="POST" action="{{ route('chat.conversations.destroy', $item) }}" data-confirm="Delete this conversation for everyone? All messages will be permanently removed.">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="chat-conversation-menu-delete" type="submit">Delete conversation</button>
+                                        </form>
+                                    @else
+                                        <form method="POST" action="{{ route('chat.conversations.leave', $item) }}" data-confirm="Leave this group? You will no longer see its messages.">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit">Leave group</button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </details>
+                        </div>
                     @empty
                         <div class="chat-inbox-empty"><span>✧</span><strong>No conversations yet</strong><p>Start a direct chat or create a group with your team.</p><button type="button" data-chat-new-empty>Start a conversation</button></div>
                     @endforelse
@@ -81,19 +101,37 @@
                         @if ($messages->isEmpty())<div class="chat-no-messages"><span>✦</span><p>This is the start of your conversation.</p></div>@endif
                         <div class="chat-message-list" data-chat-message-list aria-live="polite" aria-relevant="additions">
                             @foreach ($messages as $message)
-                                <article class="chat-message {{ $message->sender_id === $userId ? 'chat-message-own' : '' }}" data-message-id="{{ $message->id }}">
-                                    @if ($message->sender_id !== $userId)<span class="chat-message-avatar">{{ strtoupper(substr($message->sender?->name ?? '?', 0, 1)) }}</span>@endif
-                                    <div class="chat-message-content">@if ($selected->type === 'group' && $message->sender_id !== $userId)<strong class="chat-message-sender">{{ $message->sender?->name }}</strong>@endif<div class="chat-message-bubble">{{ $message->body }}</div><time datetime="{{ $message->created_at?->toIso8601String() }}">{{ $message->created_at?->format('M j, g:i A') }}</time></div>
+                                @php($isOwnMessage = (int) $message->sender_id === (int) $userId)
+                                @if ((int) $message->id === (int) $unreadDividerMessageId)<div class="chat-unread-divider" role="separator"><span>Unread messages</span></div>@endif
+                                <article class="chat-message {{ $isOwnMessage ? 'chat-message-own' : 'chat-message-incoming' }}" data-message-id="{{ $message->id }}">
+                                    @unless ($isOwnMessage)<span class="chat-message-avatar">{{ strtoupper(substr($message->sender?->name ?? '?', 0, 1)) }}</span>@endunless
+                                    <div class="chat-message-content">
+                                        @if ($selected->type === 'group' && ! $isOwnMessage)<strong class="chat-message-sender">{{ $message->sender?->name }}</strong>@endif
+                                        @if ($message->body !== '')<div class="chat-message-bubble">{{ $message->body }}</div>@endif
+                                        @foreach ($message->attachments as $attachment)
+                                            <a class="chat-attachment-link" href="{{ route('chat.attachments.download', [$selected, $message, $attachment]) }}" download>
+                                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 10.5 11.8 5.7a2.5 2.5 0 0 1 3.5 3.5l-6.8 6.9a4 4 0 0 1-5.7-5.7l7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                                <span>{{ $attachment->original_name }}<small>{{ number_format($attachment->size / 1024, 1) }} KB</small></span>
+                                            </a>
+                                        @endforeach
+                                        <time datetime="{{ $message->created_at?->toIso8601String() }}">{{ $message->created_at?->format('M j, g:i A') }}</time>
+                                        @if ($isOwnMessage)<span class="chat-message-read-status" data-read-status>{{ $message->is_read ? 'Read' : 'Unread' }}</span>@endif
+                                    </div>
                                 </article>
                             @endforeach
                         </div>
                     </div>
-                    <form class="chat-composer" method="POST" action="{{ route('chat.messages.store', $selected) }}" data-chat-composer>
+                    <div class="chat-attachment-selection" data-chat-attachment-selection hidden><span data-chat-attachment-names></span><button type="button" data-chat-attachment-clear>Remove files</button></div>
+                    <form class="chat-composer" method="POST" action="{{ route('chat.messages.store', $selected) }}" enctype="multipart/form-data" data-chat-composer>
                         @csrf
                         <label class="chat-visually-hidden" for="chat-message-body">Write a message</label>
-                        <textarea id="chat-message-body" name="body" rows="1" maxlength="5000" placeholder="Write a message…" required data-chat-input></textarea>
-                        <span class="chat-composer-hint">Enter to send · Shift + Enter for a new line</span>
-                        <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 8-16 8 3.5-8L4 4Zm3.5 8H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <input class="chat-visually-hidden" type="file" name="attachments[]" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" multiple data-chat-attachments>
+                        <button class="chat-attachment-trigger" type="button" data-chat-attachment-trigger aria-label="Attach files" title="Attach files">
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 10.5 11.8 5.7a2.5 2.5 0 0 1 3.5 3.5l-6.8 6.9a4 4 0 0 1-5.7-5.7l7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </button>
+                        <textarea id="chat-message-body" name="body" rows="1" maxlength="5000" placeholder="Write a message…" data-chat-input></textarea>
+                        <span class="chat-composer-hint">Enter to send · Shift + Enter for a new line · 5 files max, 10 MB each</span>
+                        <button type="submit" data-chat-send aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 8-16 8 3.5-8L4 4Zm3.5 8H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     </form>
                     <div class="chat-composer-error" data-chat-error role="alert" hidden></div>
                 @endif

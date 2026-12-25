@@ -7,6 +7,8 @@
 | View customers | Assigned basic fields | Team | All |
 | Create customer | Yes | Yes | Yes |
 | Edit customer | No | Team | All |
+| Add customer address | Assigned customers | Team customers | All |
+| Edit or remove customer address | No | Team customers | All |
 | Archive customer | No | No | Yes |
 | Assign executive | No | Team | All |
 | Request payment | Assigned | Team | All |

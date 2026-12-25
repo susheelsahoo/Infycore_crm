@@ -10,6 +10,11 @@
     }
     $nextPaymentIndex = $paymentValues === [] ? 0 : max(array_keys($paymentValues)) + 1;
     $selectedExecutiveIds = old('assigned_user_ids', $customer?->activeAssignments->pluck('executive_id')->all() ?? []);
+    $countries = config('countries', []);
+    $selectedCountry = old('country', $customer?->country);
+    if ($selectedCountry && ! in_array($selectedCountry, $countries, true)) {
+        $countries = ['saved' => $selectedCountry] + $countries;
+    }
 @endphp
 <form class="customer-form-card" method="POST" action="{{ $mode === 'create' ? route('customers.store') : route('customers.update', $customer) }}">
     @csrf
@@ -21,7 +26,7 @@
             <label class="customer-field"><span>Customer name <b>*</b></span><input name="name" value="{{ old('name', $customer?->name) }}" maxlength="255" autocomplete="name" required>@error('name')<small>{{ $message }}</small>@enderror</label>
             <label class="customer-field"><span>Email</span><input type="email" name="email" value="{{ old('email', $customer?->email) }}" maxlength="255" autocomplete="email">@error('email')<small>{{ $message }}</small>@enderror</label>
             <label class="customer-field"><span>Phone</span><input type="tel" name="phone" value="{{ old('phone', $customer?->phone) }}" maxlength="50" autocomplete="tel">@error('phone')<small>{{ $message }}</small>@enderror</label>
-            <label class="customer-field"><span>Country</span><input name="country" value="{{ old('country', $customer?->country) }}" maxlength="100" autocomplete="country-name">@error('country')<small>{{ $message }}</small>@enderror</label>
+            <label class="customer-field"><span>Country</span><select name="country" autocomplete="country-name"><option value="">Select a country</option>@foreach ($countries as $country)<option value="{{ $country }}" @selected($selectedCountry === $country)>{{ $country }}</option>@endforeach</select>@error('country')<small>{{ $message }}</small>@enderror</label>
         </div>
     </section>
 

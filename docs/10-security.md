@@ -18,7 +18,7 @@ Store only approved masked card metadata (brand and last four digits) and extern
 
 ## Application controls
 
-Validate uploads by size and content type, store receipts outside public paths and serve them through authorized downloads. Escape user content, use parameterized queries and protect state-changing web requests with CSRF checks.
+Validate uploads by size and content type, store receipts and chat attachments outside public paths and serve them through authorized downloads. Escape user content, use parameterized queries and protect state-changing web requests with CSRF checks.
 
 ## Financial integrity
 

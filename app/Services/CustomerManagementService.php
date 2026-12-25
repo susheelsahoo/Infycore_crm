@@ -14,6 +14,31 @@ use Illuminate\Validation\ValidationException;
 class CustomerManagementService
 {
     /** @param array<string, mixed> $attributes */
+    public function addAddress(Customer $customer, array $attributes): CustomerAddress
+    {
+        return DB::transaction(function () use ($customer, $attributes): CustomerAddress {
+            $customer = Customer::query()->lockForUpdate()->findOrFail($customer->id);
+            $isDefault = (bool) ($attributes['is_default'] ?? false)
+                || ! $customer->addresses()->where('is_default', true)->exists();
+
+            if ($isDefault) {
+                $customer->addresses()->update(['is_default' => false]);
+            }
+
+            return $customer->addresses()->create([
+                'type' => $attributes['type'],
+                'line1' => $attributes['line1'],
+                'line2' => $attributes['line2'] ?: null,
+                'city' => $attributes['city'],
+                'state' => $attributes['state'] ?: null,
+                'postal_code' => $attributes['postal_code'] ?: null,
+                'country' => $attributes['country'],
+                'is_default' => $isDefault,
+            ]);
+        });
+    }
+
+    /** @param array<string, mixed> $attributes */
     public function create(User $actor, array $attributes): Customer
     {
         return DB::transaction(function () use ($actor, $attributes): Customer {

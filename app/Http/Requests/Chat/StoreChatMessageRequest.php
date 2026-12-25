@@ -21,6 +21,15 @@ class StoreChatMessageRequest extends FormRequest
     /** @return array<string, array<int, string>> */
     public function rules(): array
     {
-        return ['body' => ['required', 'string', 'min:1', 'max:5000']];
+        return [
+            'body' => ['nullable', 'string', 'min:1', 'max:5000', 'required_without:attachments'],
+            'attachments' => ['sometimes', 'required_without:body', 'array', 'min:1', 'max:5'],
+            'attachments.*' => [
+                'required',
+                'file',
+                'mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx,csv,txt',
+                'max:10240',
+            ],
+        ];
     }
 }

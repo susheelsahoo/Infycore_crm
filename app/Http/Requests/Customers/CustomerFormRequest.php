@@ -9,6 +9,19 @@ use Illuminate\Validation\Validator;
 
 abstract class CustomerFormRequest extends FormRequest
 {
+    /** @return array<int, mixed> */
+    protected function countryRules(): array
+    {
+        $countries = array_values(config('countries', []));
+        $existingCountry = $this->route('customer')?->country;
+
+        if ($existingCountry && ! in_array($existingCountry, $countries, true)) {
+            $countries[] = $existingCountry;
+        }
+
+        return ['nullable', 'string', 'max:100', Rule::in(array_unique($countries))];
+    }
+
     /** @return array<string, array<int, mixed>> */
     protected function addressRules(bool $allowExistingIds = false): array
     {

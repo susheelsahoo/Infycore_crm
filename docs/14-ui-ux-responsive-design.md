@@ -47,7 +47,7 @@ Use four metric columns on wide screens, two on tablets and one or two on narrow
 
 The list includes search, filters, pagination and an add-customer action. Desktop rows show name, country, assigned executive and status. Restrict actions by role.
 
-The detail page groups basic information, addresses, masked payment references, payment history and commission settings into labeled sections. Show only authorized fields. Use an explicit edit action for managers and admins.
+The detail page groups basic information, addresses, masked payment references, payment history and commission settings into labeled sections. Show address details only to admins and managers. Any user who can access a customer may add an address; only admins and managers may edit or remove addresses. Use an explicit edit action for managers and admins.
 
 Use a single-column form on phones and a two-column form where space permits. Mark required fields, show errors beside inputs and retain entered values after validation failures. Do not collect full card numbers or CVV.
 

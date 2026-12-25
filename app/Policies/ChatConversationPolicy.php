@@ -27,6 +27,20 @@ class ChatConversationPolicy
         return $this->view($user, $conversation);
     }
 
+    public function delete(User $user, ChatConversation $conversation): bool
+    {
+        if (! $this->view($user, $conversation)) {
+            return false;
+        }
+
+        return $conversation->type === 'direct';
+    }
+
+    public function leaveGroup(User $user, ChatConversation $conversation): bool
+    {
+        return $conversation->type === 'group' && $this->view($user, $conversation);
+    }
+
     public function manageMembers(User $user, ChatConversation $conversation): bool
     {
         return $user->is_active

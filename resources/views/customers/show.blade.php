@@ -48,16 +48,33 @@
             </section>
         @endif
 
-        @if (auth()->user()->role !== 'executive')
-            <section class="customer-detail-card customer-address-card">
-                <div class="customer-card-title"><div><h2>Addresses</h2><p>{{ $customer->addresses->count() }} {{ $customer->addresses->count() === 1 ? 'address' : 'addresses' }}</p></div><span class="address-card-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+        <section class="customer-detail-card customer-address-card">
+            <div class="customer-card-title"><div><h2>Addresses</h2><p>@if (auth()->user()->role !== 'executive'){{ $customer->addresses->count() }} {{ $customer->addresses->count() === 1 ? 'address' : 'addresses' }}@else Add an address for this customer.@endif</p></div><span class="address-card-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+            <form class="customer-address-add-form" method="POST" action="{{ route('customers.addresses.store', $customer) }}">
+                @csrf
+                <label class="customer-field"><span>Address type</span><select name="type" required><option value="other" @selected(old('type', 'other') === 'other')>Other</option><option value="billing" @selected(old('type') === 'billing')>Billing</option><option value="shipping" @selected(old('type') === 'shipping')>Shipping</option></select></label>
+                <label class="customer-field"><span>Address line 1 <b>*</b></span><input name="line1" value="{{ old('line1') }}" maxlength="255" required></label>
+                <label class="customer-field"><span>Address line 2</span><input name="line2" value="{{ old('line2') }}" maxlength="255"></label>
+                <label class="customer-field"><span>City <b>*</b></span><input name="city" value="{{ old('city') }}" maxlength="100" required></label>
+                <label class="customer-field"><span>State / province</span><input name="state" value="{{ old('state') }}" maxlength="100"></label>
+                <label class="customer-field"><span>Postal code</span><input name="postal_code" value="{{ old('postal_code') }}" maxlength="32"></label>
+                <label class="customer-field"><span>Country <b>*</b></span><select name="country" required><option value="">Select a country</option>@foreach (config('countries', []) as $country)<option value="{{ $country }}" @selected(old('country') === $country)>{{ $country }}</option>@endforeach</select></label>
+                <label class="address-default-check"><input type="checkbox" name="is_default" value="1" @checked(old('is_default'))> Set as default address</label>
+                <button class="button-primary customer-address-add-button" type="submit">Add address</button>
+                @foreach (['type', 'line1', 'line2', 'city', 'state', 'postal_code', 'country', 'is_default'] as $addressField)
+                    @error($addressField)<small class="user-field-error">{{ $message }}</small>@enderror
+                @endforeach
+            </form>
+            @if (auth()->user()->role !== 'executive')
                 @forelse ($customer->addresses as $address)
                     <article class="customer-address-item"><div class="address-item-heading"><strong>{{ ucfirst($address->type) }} address</strong>@if ($address->is_default)<span class="default-address-pill">Default</span>@endif</div><address>{{ $address->line1 }}@if ($address->line2), {{ $address->line2 }}@endif<br>{{ $address->city }}@if ($address->state), {{ $address->state }}@endif @if ($address->postal_code){{ $address->postal_code }}@endif<br>{{ $address->country }}</address></article>
                 @empty
                     <div class="assignment-empty-state"><span>No addresses have been added.</span></div>
                 @endforelse
-            </section>
-        @endif
+            @else
+                <p class="customer-address-privacy-note">Address details are visible to admins and managers.</p>
+            @endif
+        </section>
 
         @if (auth()->user()->role !== 'executive')
             <section class="customer-detail-card customer-payment-card">

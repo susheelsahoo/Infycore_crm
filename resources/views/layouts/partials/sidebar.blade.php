@@ -23,7 +23,7 @@
         </a>
         <a class="sidebar-link {{ request()->routeIs('chat.*') ? 'is-active' : '' }}" href="{{ route('chat.index') }}" data-sidebar-chat-link data-chat-user-channel="chat.user.{{ auth()->id() }}" @if (request()->routeIs('chat.*')) aria-current="page" @endif>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3.5 2V11.5A7.5 7.5 0 0 1 11 4h1.5A7.5 7.5 0 0 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11h7M8 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span>Chat</span>@if (($unreadChatCount ?? 0) > 0)<span class="sidebar-unread-badge" data-sidebar-unread>{{ $unreadChatCount > 99 ? '99+' : $unreadChatCount }}</span>@endif
+            <span>Chat</span>@if (($unreadChatCount ?? 0) > 0)<span class="sidebar-unread-badge" data-sidebar-unread aria-label="{{ number_format($unreadChatCount) }} unread messages" title="{{ number_format($unreadChatCount) }} unread messages">{{ number_format($unreadChatCount) }}</span>@endif
         </a>
         @if (auth()->user()->role === 'admin')
             <a class="sidebar-link {{ request()->routeIs('users.*') ? 'is-active' : '' }}" href="{{ route('users.index') }}" @if (request()->routeIs('users.*')) aria-current="page" @endif>

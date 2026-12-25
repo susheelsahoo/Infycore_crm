@@ -139,6 +139,11 @@ const chatMessageList = document.querySelector('[data-chat-message-list]');
 const chatScroll = document.querySelector('[data-chat-message-scroll]');
 const chatComposer = document.querySelector('[data-chat-composer]');
 const chatInput = document.querySelector('[data-chat-input]');
+const chatAttachmentInput = document.querySelector('[data-chat-attachments]');
+const chatAttachmentTrigger = document.querySelector('[data-chat-attachment-trigger]');
+const chatAttachmentSelection = document.querySelector('[data-chat-attachment-selection]');
+const chatAttachmentNames = document.querySelector('[data-chat-attachment-names]');
+const chatAttachmentClear = document.querySelector('[data-chat-attachment-clear]');
 const chatError = document.querySelector('[data-chat-error]');
 const sidebarChatLink = document.querySelector('[data-sidebar-chat-link]');
 
@@ -157,7 +162,9 @@ const updateSidebarUnread = (amount) => {
         badge.dataset.sidebarUnread = '';
         sidebarChatLink.append(badge);
     }
-    badge.textContent = String(next > 99 ? '99+' : next);
+    badge.textContent = next.toLocaleString();
+    badge.setAttribute('aria-label', `${next.toLocaleString()} unread messages`);
+    badge.title = `${next.toLocaleString()} unread messages`;
 };
 
 const setSidebarUnread = (total) => {
@@ -169,13 +176,17 @@ const setSidebarUnread = (total) => {
         return;
     }
     if (badge) {
-        badge.textContent = String(count > 99 ? '99+' : count);
+        badge.textContent = count.toLocaleString();
+        badge.setAttribute('aria-label', `${count.toLocaleString()} unread messages`);
+        badge.title = `${count.toLocaleString()} unread messages`;
         return;
     }
     const nextBadge = document.createElement('span');
     nextBadge.className = 'sidebar-unread-badge';
     nextBadge.dataset.sidebarUnread = '';
-    nextBadge.textContent = String(count > 99 ? '99+' : count);
+    nextBadge.textContent = count.toLocaleString();
+    nextBadge.setAttribute('aria-label', `${count.toLocaleString()} unread messages`);
+    nextBadge.title = `${count.toLocaleString()} unread messages`;
     sidebarChatLink.append(nextBadge);
 };
 
@@ -186,12 +197,34 @@ const setChatUnreadTotal = (total) => {
     if (label) label.textContent = `${count.toLocaleString()} unread`;
 };
 
-const appendChatMessage = (message) => {
-    if (!chatMessageList || chatMessageList.querySelector(`[data-message-id="${message.id}"]`)) return;
+const appendChatMessage = (message, ownMessageOverride = null) => {
+    if (!chatMessageList) return;
 
-    const ownMessage = Number(message.sender_id) === Number(chatPage.dataset.chatUserId);
+    const existingMessage = chatMessageList.querySelector(`[data-message-id="${message.id}"]`);
+    const ownMessage = typeof ownMessageOverride === 'boolean'
+        ? ownMessageOverride
+        : Number(message.sender_id) === Number(chatPage.dataset.chatUserId);
+
+    if (existingMessage) {
+        if (ownMessage && !existingMessage.classList.contains('chat-message-own')) {
+            existingMessage.classList.remove('chat-message-incoming');
+            existingMessage.classList.add('chat-message-own');
+            existingMessage.querySelectorAll('.chat-message-avatar, .chat-message-sender').forEach((element) => element.remove());
+
+            if (!existingMessage.querySelector('[data-read-status]')) {
+                const status = document.createElement('span');
+                status.className = 'chat-message-read-status';
+                status.dataset.readStatus = '';
+                status.textContent = 'Unread';
+                existingMessage.querySelector('.chat-message-content')?.append(status);
+            }
+        }
+
+        return;
+    }
+
     const article = document.createElement('article');
-    article.className = `chat-message${ownMessage ? ' chat-message-own' : ''}`;
+    article.className = `chat-message ${ownMessage ? 'chat-message-own' : 'chat-message-incoming'}`;
     article.dataset.messageId = message.id;
 
     if (!ownMessage) {
@@ -209,13 +242,36 @@ const appendChatMessage = (message) => {
         sender.textContent = message.sender_name || 'Teammate';
         content.append(sender);
     }
-    const bubble = document.createElement('div');
-    bubble.className = 'chat-message-bubble';
-    bubble.textContent = message.body;
+    if (message.body) {
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-message-bubble';
+        bubble.textContent = message.body;
+        content.append(bubble);
+    }
+    (message.attachments || []).forEach((attachment) => {
+        const link = document.createElement('a');
+        link.className = 'chat-attachment-link';
+        link.href = attachment.download_url;
+        link.download = '';
+        const name = document.createElement('span');
+        name.textContent = attachment.name;
+        const size = document.createElement('small');
+        size.textContent = `${(Number(attachment.size) / 1024).toFixed(1)} KB`;
+        name.append(size);
+        link.append(name);
+        content.append(link);
+    });
     const time = document.createElement('time');
     time.dateTime = message.created_at;
     time.textContent = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(message.created_at));
-    content.append(bubble, time);
+    content.append(time);
+    if (ownMessage) {
+        const readStatus = document.createElement('span');
+        readStatus.className = 'chat-message-read-status';
+        readStatus.dataset.readStatus = '';
+        readStatus.textContent = 'Unread';
+        content.append(readStatus);
+    }
     article.append(content);
     chatMessageList.append(article);
     if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
@@ -236,17 +292,34 @@ const markChatMessageRead = async (messageId) => {
             const payload = await response.json();
             setSidebarUnread(payload.unread_count);
             setChatUnreadTotal(payload.unread_count);
+            const conversationLink = document.querySelector(`[data-conversation-id="${chatPage.dataset.chatConversationId}"]`);
+            conversationLink?.querySelector('[data-unread-badge]')?.remove();
         }
     } catch (_) {
         // Server history remains available if read-state updates cannot connect.
     }
 };
 
+chatAttachmentTrigger?.addEventListener('click', () => chatAttachmentInput?.click());
+chatAttachmentInput?.addEventListener('change', () => {
+    const files = Array.from(chatAttachmentInput.files || []);
+    if (chatAttachmentNames) chatAttachmentNames.textContent = files.map((file) => file.name).join(', ');
+    if (chatAttachmentSelection) chatAttachmentSelection.hidden = files.length === 0;
+});
+chatAttachmentClear?.addEventListener('click', () => {
+    if (chatAttachmentInput) chatAttachmentInput.value = '';
+    if (chatAttachmentNames) chatAttachmentNames.textContent = '';
+    if (chatAttachmentSelection) chatAttachmentSelection.hidden = true;
+    chatAttachmentTrigger?.focus();
+});
+
 chatComposer?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!chatInput || !chatInput.value.trim()) return;
+    if (!chatInput || (!chatInput.value.trim() && !chatAttachmentInput?.files.length)) return;
     const submitButton = chatComposer.querySelector('button[type="submit"]');
     const token = document.querySelector('meta[name="csrf-token"]')?.content;
+    const formData = new FormData(chatComposer);
+    formData.set('body', chatInput.value.trim());
     if (submitButton) submitButton.disabled = true;
     if (chatError) chatError.hidden = true;
 
@@ -254,18 +327,21 @@ chatComposer?.addEventListener('submit', async (event) => {
         const response = await fetch(chatComposer.action, {
             method: 'POST',
             credentials: 'same-origin',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
-            body: JSON.stringify({ body: chatInput.value }),
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': token },
+            body: formData,
         });
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.message || 'Message could not be sent. Please try again.');
-        appendChatMessage(payload.message);
+        appendChatMessage(payload.message, true);
         if (typeof payload.unread_count !== 'undefined') {
             setSidebarUnread(payload.unread_count);
             setChatUnreadTotal(payload.unread_count);
         }
         chatInput.value = '';
         chatInput.style.height = 'auto';
+        if (chatAttachmentInput) chatAttachmentInput.value = '';
+        if (chatAttachmentSelection) chatAttachmentSelection.hidden = true;
+        if (chatAttachmentNames) chatAttachmentNames.textContent = '';
     } catch (error) {
         if (chatError) {
             chatError.textContent = error.message || 'Message could not be sent. Please try again.';
@@ -352,8 +428,19 @@ if (chatPage && window.Echo) {
             }
             if (badge) badge.textContent = String(Math.min(99, Number.parseInt(badge.textContent || '0', 10) + 1));
         })
+        .listen('.chat.messages.read', (notice) => {
+            if (Number(notice.conversation_id) !== Number(chatPage.dataset.chatConversationId)
+                || Number(notice.reader_id) === Number(chatPage.dataset.chatUserId)) return;
+            chatMessageList?.querySelectorAll('.chat-message-own[data-message-id]').forEach((message) => {
+                if (Number(message.dataset.messageId) <= Number(notice.last_read_message_id)) {
+                    const status = message.querySelector('[data-read-status]');
+                    if (status) status.textContent = 'Read';
+                }
+            });
+        })
         .listen('.chat.access.revoked', (notice) => {
-            document.querySelector(`[data-conversation-id="${notice.conversation_id}"]`)?.remove();
+            const conversationLink = document.querySelector(`[data-conversation-id="${notice.conversation_id}"]`);
+            (conversationLink?.closest('.chat-conversation-row') || conversationLink)?.remove();
             if (Number(chatPage.dataset.chatConversationId || 0) === Number(notice.conversation_id)) window.location.assign('/chat');
         });
 }
