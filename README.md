@@ -23,6 +23,7 @@ Infycore Solutions CRM is an active Laravel 13 application. Implemented areas in
 | [Security](docs/10-security.md) | Protection of records and financial data |
 | [Testing](docs/11-testing.md) | Test cases and acceptance checks |
 | [Deployment](docs/12-deployment.md) | Staging, production and operations |
+| [Server setup](docs/15-server-setup.md) | Production setup for `crminfycore.in` |
 | [Roadmap](docs/13-roadmap.md) | Delivery milestones and open decisions |
 
 ## Getting started

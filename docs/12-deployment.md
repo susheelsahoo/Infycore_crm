@@ -4,6 +4,8 @@
 
 Maintain local, staging and production environments with separate databases and secrets. Confirm hosting supports the selected PHP and Laravel versions, Composer, MySQL, queue workers and WebSockets.
 
+For a full single-server guide using `crminfycore.in`, see [Server setup](15-server-setup.md).
+
 ## Release checklist
 
 1. Back up the database and verify the rollback plan.
