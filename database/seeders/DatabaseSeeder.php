@@ -21,23 +21,23 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Demo users can only be seeded outside production.');
         }
 
-        $this->upsertUser('CRM Admin', 'admin@example.test', 'admin');
+        $this->upsertUser('Infycore Admin', 'admin@crminfycore.in', 'admin');
 
         $teams = [
             [
-                'manager' => ['name' => 'CRM Manager 1', 'email' => 'manager@example.test'],
+                'manager' => ['name' => 'Infycore Manager 1', 'email' => 'manager@crminfycore.in'],
                 'executives' => [
-                    ['name' => 'CRM Executive 1', 'email' => 'executive@example.test'],
-                    ['name' => 'CRM Executive 2', 'email' => 'executive2@example.test'],
-                    ['name' => 'CRM Executive 3', 'email' => 'executive3@example.test'],
+                    ['name' => 'Infycore Executive 1', 'email' => 'executive@crminfycore.in'],
+                    ['name' => 'Infycore Executive 2', 'email' => 'executive2@crminfycore.in'],
+                    ['name' => 'Infycore Executive 3', 'email' => 'executive3@crminfycore.in'],
                 ],
             ],
             [
-                'manager' => ['name' => 'CRM Manager 2', 'email' => 'manager2@example.test'],
+                'manager' => ['name' => 'Infycore Manager 2', 'email' => 'manager2@crminfycore.in'],
                 'executives' => [
-                    ['name' => 'CRM Executive 4', 'email' => 'executive4@example.test'],
-                    ['name' => 'CRM Executive 5', 'email' => 'executive5@example.test'],
-                    ['name' => 'CRM Executive 6', 'email' => 'executive6@example.test'],
+                    ['name' => 'Infycore Executive 4', 'email' => 'executive4@crminfycore.in'],
+                    ['name' => 'Infycore Executive 5', 'email' => 'executive5@crminfycore.in'],
+                    ['name' => 'Infycore Executive 6', 'email' => 'executive6@crminfycore.in'],
                 ],
             ],
         ];

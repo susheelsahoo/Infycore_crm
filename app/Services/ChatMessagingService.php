@@ -14,12 +14,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Query\JoinClause;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 
 class ChatMessagingService
@@ -281,6 +281,7 @@ class ChatMessagingService
                 } else {
                     $attachmentPaths = $this->attachmentPathsForConversation($lockedConversation);
                     $lockedConversation->delete();
+
                     return $attachmentPaths;
                 }
             }

@@ -20,7 +20,7 @@ Conversation deletion removes the conversation and its messages for every partic
 
 ## Notifications
 
-Create in-app notifications for new messages, payment requests, approval, rejection, completion, chargebacks, earnings and payouts. Link to records only when the recipient has access. Mark individual notifications read.
+Notification inbox and event delivery are not implemented. The chat unread count is implemented separately. When notifications are added, link to records only when the recipient has access and support marking individual notifications read.
 
 ## Operations
 

@@ -12,7 +12,7 @@ Deliver a responsive staff CRM for an international support business. Staff mana
 - Manual payment requests, review, recording, completion and chargeback tracking.
 - Per-customer fixed or percentage commissions, earning history and manual payout records.
 - Role-scoped dashboards, period comparisons and CSV/Excel exports.
-- Real-time internal direct and group chat, unread indicators and in-app notifications.
+- Real-time internal direct and group chat with attachment support and unread indicators. A notification inbox is not implemented yet.
 - Audit history, deployment guidance and role-based user documentation.
 
 ## Roles

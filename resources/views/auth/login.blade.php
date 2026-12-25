@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#123b30">
-    <title>Sign in · {{ config('app.name', 'Northstar CRM') }}</title>
+    <title>Sign in · {{ config('app.name', 'Infycore Solutions CRM') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
 <main class="auth-page">
-    <section class="story-panel" aria-label="Northstar CRM overview">
+    <section class="story-panel" aria-label="Infycore Solutions CRM overview">
         <div class="story-top">
-            <a class="brand" href="{{ route('login') }}" aria-label="Northstar CRM home">
+            <a class="brand" href="{{ route('login') }}" aria-label="Infycore Solutions CRM home">
                 <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17.5 10.2 6.5l3.1 6.1 2-3.8L19 17.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                {{ config('app.name', 'Northstar') }}
+                {{ config('app.name', 'Infycore Solutions CRM') }}
             </a>
         </div>
         <div class="story-content">
@@ -36,7 +36,7 @@
         <div class="form-inner">
             <a class="brand mobile-brand" href="{{ route('login') }}">
                 <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17.5 10.2 6.5l3.1 6.1 2-3.8L19 17.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                {{ config('app.name', 'Northstar') }}
+                {{ config('app.name', 'Infycore Solutions CRM') }}
             </a>
             <header class="form-heading">
                 <h2>Welcome back</h2>

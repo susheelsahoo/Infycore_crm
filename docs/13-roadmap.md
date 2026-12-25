@@ -19,16 +19,18 @@ The initial estimate is 30–40 working days for one experienced Laravel develop
 
 ## Milestones
 
-1. Foundation: project setup, authentication, roles and team access.
-2. Customer workflow: directory, addresses, references and assignments.
-3. Financial workflow: payment review, recording, completion, disputes and earnings.
-4. Visibility: dashboards, reports, exports and payout history.
-5. Communication: chat and notifications.
-6. Release: acceptance testing, deployment and handover.
+| Milestone | Status | Current scope |
+|---|---|---|
+| Foundation | Implemented | Laravel app, authentication, password reset, active-user checks, role and team access, and admin user management. |
+| Customer workflow | Implemented | Customer directory, create/update/archive, team assignments, addresses, masked payment references and role-scoped detail pages. |
+| Financial workflow | Planned | Payment requests, recording, completion, disputes, commissions and payouts are not implemented. |
+| Visibility | Partial | Role-scoped customer dashboard metrics and customer activity are implemented. Financial reports, exports and payout history are not implemented. |
+| Communication | Implemented | Direct and group chat, attachments, unread/read state, group leave and conversation deletion. |
+| Release | Not started | Automated acceptance coverage, deployment setup and client handover remain. |
 
 ## Client inputs
 
-Confirm currency and time-zone rules, commission policy and manager payout authority. Supply branding, hosting access and representative test data. Agree price, payment milestones, review window and post-launch support separately.
+Before starting the financial workflow, confirm currency and time-zone rules, commission policy and manager payout authority. Production release also needs hosting access, representative test data and client acceptance.
 
 ## Change control
 

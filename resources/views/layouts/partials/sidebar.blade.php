@@ -4,7 +4,7 @@
             <span class="sidebar-brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 10.2 6.5l3.1 6.1 2-3.8L19 17.5M4 20h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span>{{ config('app.name', 'Support CRM') }}<small>WORKSPACE</small></span>
+            <span>{{ config('app.name', 'Infycore Solutions CRM') }}<small>WORKSPACE</small></span>
         </a>
         <button class="sidebar-close" type="button" data-sidebar-close aria-label="Close navigation">
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -38,6 +38,6 @@
             <span class="help-icon" aria-hidden="true">?</span>
             <div><strong>Need a hand?</strong><span>Ask your administrator</span></div>
         </div>
-        <div class="sidebar-version">INTERNATIONAL SUPPORT CRM</div>
+        <div class="sidebar-version">INFYCORE SOLUTIONS CRM</div>
     </div>
 </aside>

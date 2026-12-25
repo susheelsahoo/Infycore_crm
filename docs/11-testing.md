@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-Use PHPUnit or Pest with an isolated test database. Cover services, policies, request validation, state transitions and reporting calculations. Use factories for users, teams, customers and transactions.
+Use PHPUnit or Pest with an isolated test database. The current suite contains one root-route feature check; it does not yet cover CRM policies, requests, chat, customer workflows or financial behavior. Add focused coverage as each workflow is implemented. Use factories for users, teams and customers.
 
 ## Access tests
 
@@ -12,7 +12,7 @@ Use PHPUnit or Pest with an isolated test database. Cover services, policies, re
 - Admin can manage users and permissions.
 - Exports, receipts and chat channels enforce the same access rules.
 
-## Payment tests
+## Planned payment tests
 
 - Pending requests can be approved or rejected by authorized staff.
 - Invalid transitions and duplicate external records are rejected.
@@ -20,7 +20,7 @@ Use PHPUnit or Pest with an isolated test database. Cover services, policies, re
 - Repeated completion produces one earning.
 - Full and partial chargebacks retain original records and update net sales.
 
-## Commission tests
+## Planned commission tests
 
 - USD 1,000 at 10% produces USD 100.
 - Fixed USD 50 produces one USD 50 earning.
@@ -39,4 +39,4 @@ Use PHPUnit or Pest with an isolated test database. Cover services, policies, re
 
 ## Client acceptance
 
-On staging, demonstrate customer creation, payment approval, completion, commission calculation, payout recording, chargeback handling and chat. Record issues against agreed scope and retest fixes. Obtain client sign-off before production release.
+On staging, demonstrate the implemented authentication, user, customer, dashboard and chat workflows. Payment, commission, payout and financial report acceptance remains pending until those modules are built. Record issues against agreed scope and retest fixes. Obtain client sign-off before production release.

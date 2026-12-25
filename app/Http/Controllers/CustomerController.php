@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Customers\ArchiveCustomerRequest;
 use App\Http\Requests\Customers\CustomerIndexRequest;
-use App\Http\Requests\Customers\StoreCustomerRequest;
 use App\Http\Requests\Customers\StoreCustomerAddressRequest;
+use App\Http\Requests\Customers\StoreCustomerRequest;
 use App\Http\Requests\Customers\UpdateCustomerRequest;
 use App\Models\Customer;
 use App\Queries\VisibleCustomers;
